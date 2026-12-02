@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Third Pour Coffee Room</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#d4e6d9;--surface:#f6faf4;--ink:#2a1533;--muted:#5b4a63;--accent:#f2b632;--accent-ink:#2a1533;--green:#3f7458;--line:#2a153333;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1220;--surface:#271a2d;--ink:#f3ecf5;--muted:#b9a9c0;--accent:#f2b632;--accent-ink:#2a1533;--green:#8fc9a6;--line:#f3ecf533;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b1220;--surface:#271a2d;--ink:#f3ecf5;--muted:#b9a9c0;--accent:#f2b632;--accent-ink:#2a1533;--green:#8fc9a6;--line:#f3ecf533;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 "DM Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
+nav b{font:800 1.15rem "Bricolage Grotesque",sans-serif}
+nav div{display:flex;gap:18px;align-items:center;font-size:.95rem}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+.pill{background:var(--ink);color:var(--bg);padding:6px 14px;border-radius:99px;font-weight:700}
+.hero{padding:56px 0 40px}
+.hero h1{font-size:clamp(3.2rem,13vw,9rem);font-weight:800;letter-spacing:-.04em}
+.hero h1 span{display:block;color:var(--green)}
+.hero p{max-width:46ch;font-size:1.15rem;color:var(--muted);margin:22px 0 26px}
+.btn{display:inline-block;border:0;border-radius:99px;background:var(--accent);color:var(--accent-ink);font:700 1rem "DM Sans",sans-serif;padding:12px 24px;cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(1.07)}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+section{padding:48px 0}
+h2{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;letter-spacing:-.03em;margin-bottom:8px}
+.sub{color:var(--muted);margin:0 0 24px;max-width:56ch}
+.layout{display:grid;grid-template-columns:1fr 300px;gap:28px;align-items:start}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.filters button{border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:99px;padding:6px 16px;font:500 .95rem "DM Sans",sans-serif;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.item{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:16px 0;border-bottom:1px dashed var(--line)}
+.item h3{font-size:1.25rem;font-weight:500}
+.item p{grid-column:1;margin:0;color:var(--muted);font-size:.95rem}
+.item .price{font-weight:700;text-align:right}
+.item .add{grid-column:2;grid-row:2;justify-self:end;align-self:end;border:2px solid var(--green);background:transparent;color:var(--green);border-radius:99px;padding:4px 14px;font:700 .9rem "DM Sans",sans-serif;cursor:pointer}
+.item .add:hover{background:var(--green);color:var(--surface)}
+.tag{font-size:.8rem;color:var(--green);font-weight:700}
+.ticket{position:sticky;top:72px;background:var(--surface);padding:20px;border-radius:6px;font-family:ui-monospace,"Courier New",monospace;font-size:.9rem;
+-webkit-mask:radial-gradient(circle 7px at 50% 100%,#0000 98%,#000) 0 100%/18px 51% repeat-x,linear-gradient(#000 0 0) 0 0/100% 50.1% no-repeat;mask:radial-gradient(circle 7px at 50% 100%,#0000 98%,#000) 0 100%/18px 51% repeat-x,linear-gradient(#000 0 0) 0 0/100% 50.1% no-repeat;padding-bottom:30px}
+.ticket h3{font-size:1.2rem;margin-bottom:10px}
+.ticket ul{list-style:none;margin:0 0 12px;padding:0}
+.ticket li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:4px 0}
+.ticket li button{border:1px solid var(--line);background:transparent;color:var(--ink);width:24px;height:24px;border-radius:50%;cursor:pointer}
+.ticket .total{display:flex;justify-content:space-between;border-top:2px dashed var(--line);padding-top:10px;font-weight:700;margin-bottom:14px}
+.ticket .btn{width:100%;text-align:center}
+.empty{color:var(--muted)}
+.card{background:var(--surface);border-radius:10px;padding:24px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+label{display:block;font-weight:700;font-size:.9rem;margin-bottom:4px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:10px 12px}
+.full{grid-column:1/-1}
+.note{margin-top:14px;padding:12px 14px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-weight:500}
+.note[hidden]{display:none}
+.hours{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.hours h3{font-size:1.3rem;margin-bottom:6px}
+.hours p{margin:0;color:var(--muted)}
+footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+@media (max-width:820px){.layout{grid-template-columns:1fr}.ticket{position:static}.hours{grid-template-columns:1fr}nav div a.hide{display:none}}
+@media (max-width:520px){.grid2{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Third Pour</b><div><a class="hide" href="#menu">Menu</a><a class="hide" href="#reserve">Reserve</a><a class="hide" href="#visit">Visit</a><a class="pill" href="#menu" id="navCount">Order (0)</a></div></div></nav>
+
+<header class="hero"><div class="wrap">
+<h1>Slow coffee,<span>fast friends.</span></h1>
+<p>A neighbourhood coffee room with single-origin pour-overs, warm bakes from the morning oven and a long table made for staying.</p>
+<a class="btn" href="#menu">Order ahead</a> <a class="btn alt" href="#reserve">Reserve a table</a>
+</div></header>
+
+<section id="menu"><div class="wrap">
+<h2>Menu</h2>
+<p class="sub">Add items to your ticket and pick a pickup time. Nothing is charged in this demo.</p>
+<div class="layout">
+<div><div class="filters" id="filters" role="group" aria-label="Filter menu"></div><div id="menuList"></div></div>
+<aside class="ticket" aria-live="polite"><h3>Your ticket</h3><ul id="cartList"></ul><div class="total"><span>Total</span><span id="total">₹0</span></div>
+<label for="pickup">Pickup time</label><select id="pickup" style="margin-bottom:14px"><option>As soon as possible</option><option>In 30 minutes</option><option>In 1 hour</option></select>
+<button class="btn" id="place">Place order</button><div class="note" id="orderNote" hidden></div></aside>
+</div></div></section>
+
+<section id="reserve"><div class="wrap"><div class="card">
+<h2>Reserve a table</h2>
+<p class="sub">Tables hold for 15 minutes past your booking time.</p>
+<form id="resForm" class="grid2" novalidate>
+<div><label for="name">Full name</label><input id="name" required autocomplete="name"></div>
+<div><label for="contact">Phone or email</label><input id="contact" required></div>
+<div><label for="date">Date</label><input id="date" type="date" required></div>
+<div><label for="time">Time</label><select id="time"><option>9:00 AM</option><option>11:00 AM</option><option>1:00 PM</option><option>3:00 PM</option><option>5:00 PM</option><option>7:00 PM</option></select></div>
+<div><label for="size">Guests</label><select id="size"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select></div>
+<div><label for="zone">Seating</label><select id="zone"><option>Anywhere</option><option>Window bar</option><option>Long table</option><option>Garden</option></select></div>
+<div class="full"><label for="req">Special requests (optional)</label><textarea id="req" rows="2"></textarea></div>
+<div class="full"><button class="btn" type="submit">Book table</button><div class="note" id="resNote" role="status" hidden></div></div>
+</form></div></div></section>
+
+<section id="visit"><div class="wrap">
+<h2>Visit</h2>
+<div class="hours" style="margin-top:20px">
+<div><h3>Hours</h3><p>Mon to Fri: 7:00 AM – 8:00 PM<br>Sat and Sun: 8:00 AM – 9:00 PM</p></div>
+<div><h3>Find us</h3><p>Beside IIT Bidholi<br>Dehradun, Uttarakhand</p></div>
+<div><h3>Say hello</h3><p>+91 98765 04217<br>hello@thirdpour.example<br>Instagram: <a href="https://www.instagram.com/thirdpour.coffee" target="_blank" rel="noopener">@thirdpour.coffee</a></p></div>
+</div></div></section>
+
+<footer><div class="wrap">Third Pour Coffee Room · Demo website for a class assignment</div></footer>
+
+<script>
+var MENU=[
+{id:1,n:"Brown Sugar Flat White",d:"Silky microfoam over a double ristretto, finished with muscovado.",p:220,c:"Coffee"},
+{id:2,n:"Cardamom Cortado",d:"Equal parts espresso and steamed milk, ground green cardamom.",p:180,c:"Coffee"},
+{id:3,n:"Single-Origin Pour-Over",d:"Hand-poured V60, bright and clean. Ask what’s on the bar today.",p:240,c:"Coffee"},
+{id:4,n:"Cold Brew Tonic",d:"Eighteen-hour cold brew over tonic and orange peel.",p:230,c:"Cold"},
+{id:5,n:"Iced Coconut Latte",d:"Espresso, coconut milk and a pinch of sea salt.",p:240,c:"Cold"},
+{id:6,n:"Roasted Rice Tea",d:"Toasty, caffeine-free and gentle in the evening.",p:150,c:"Tea"},
+{id:7,n:"Masala Chai",d:"Slow-simmered with ginger, black pepper and cloves.",p:140,c:"Tea"},
+{id:8,n:"Brown Butter Banana Loaf",d:"Thick slice, toasted to order with salted butter.",p:160,c:"Bakes"},
+{id:9,n:"Pistachio Croissant",d:"Twice-baked with pistachio cream and a crisp edge.",p:210,c:"Bakes"},
+{id:10,n:"Lemon Olive Oil Cake",d:"Tender crumb with a thin lemon glaze. Dairy-free.",p:170,c:"Bakes"}];
+var CATS=["All","Coffee","Cold","Tea","Bakes"],cur="All",cart={};
+var $=function(i){return document.getElementById(i)};
+function money(x){return "₹"+x.toLocaleString("en-IN")}
+function renderFilters(){$("filters").innerHTML="";CATS.forEach(function(c){var b=document.createElement("button");b.textContent=c;b.setAttribute("aria-pressed",c===cur);b.onclick=function(){cur=c;renderFilters();renderMenu()};$("filters").appendChild(b)})}
+function renderMenu(){var h="";MENU.filter(function(m){return cur==="All"||m.c===cur}).forEach(function(m){h+='<div class="item"><h3>'+m.n+'</h3><span class="price">'+money(m.p)+'</span><p>'+m.d+'</p><button class="add" data-id="'+m.id+'" aria-label="Add '+m.n+' to ticket">Add</button></div>'});$("menuList").innerHTML=h;
+document.querySelectorAll(".add").forEach(function(b){b.onclick=function(){var id=b.dataset.id;cart[id]=(cart[id]||0)+1;renderCart()}})}
+function renderCart(){var ids=Object.keys(cart),h="",t=0,n=0;ids.forEach(function(id){var m=MENU.filter(function(x){return x.id==id})[0],q=cart[id];t+=m.p*q;n+=q;h+='<li><span>'+q+' × '+m.n+'</span><span><button data-id="'+id+'" aria-label="Remove one '+m.n+'">−</button></span></li>'});
+$("cartList").innerHTML=h||'<li class="empty">Nothing yet. Add a drink or a bake.</li>';$("total").textContent=money(t);$("navCount").textContent="Order ("+n+")";
+document.querySelectorAll("#cartList button").forEach(function(b){b.onclick=function(){var id=b.dataset.id;cart[id]--;if(cart[id]<=0)delete cart[id];renderCart()}})}
+$("place").onclick=function(){var n=$("orderNote");n.hidden=false;if(!Object.keys(cart).length){n.textContent="Your ticket is empty. Add at least one item to place an order.";return}
+n.textContent="Order placed for pickup "+$("pickup").value.toLowerCase()+". See you at the counter!";cart={};renderCart()};
+$("resForm").onsubmit=function(e){e.preventDefault();var n=$("resNote");n.hidden=false;
+if(!$("name").value.trim()||!$("contact").value.trim()||!$("date").value){n.textContent="Please add your name, a phone or email, and a date to book.";return}
+n.textContent="Table booked for "+$("size").value+" on "+$("date").value+" at "+$("time").value+". Thanks, "+$("name").value.trim().split(" ")[0]+"!";this.reset()};
+renderFilters();renderMenu();renderCart();
+</script>
+</body>
+</html>
